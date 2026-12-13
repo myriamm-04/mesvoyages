@@ -1,5 +1,66 @@
 {% extends 'basefront.html.twig' %}
 
 {% block body %}
-    <h1>Page d'accueil</h1>
-{%  endblock  %}
+    <h1><strong><center>Bienvenue sur mon site personnel dédié à mes voyages.</center></strong></h1>
+
+    <p>
+        <br></br>
+        Dans la rubrique <a href="{{ path('voyages') }}">Voyages</a>, vous retrouverez la liste des villes que j'ai visitées.
+        Pour chaque étape, j'ai indiqué la ville, le pays, la date du séjour ainsi qu'une note sur 20.
+        Vous pouvez trier cette liste par ville, pays, note ou date (par ordre croissant ou décroissant), et filtrer les résultats par ville ou par pays.
+    </p>
+
+    <p>
+        En cliquant sur le nom d'une ville, vous accéderez à sa fiche détaillée contenant :
+    </p>
+
+    <ul>
+        <li>la température minimale ,</li>
+        <li>la température maximale ,</li>
+        <li>une description de la visite ,</li>
+        <li>les types d'environnements (montagne, mer, désert, etc..) ,</li>
+        <li>une photo.</li>
+    </ul>
+
+    <p>
+        Enfin, vous pouvez me joindre via le formulaire de <a href="{{ path('contact') }}">Contact</a>.
+    </p>
+    
+    <br></br>
+    
+    <h2>Mes deux derniers voyages </h2>
+    
+    <br></br>
+    
+    <div class="row mt-3">
+        {% for visite in visites %}
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col">
+                        {% if visite.imagename %}
+                            <img src="{{ app.request.getBasePath()~vich_uploader_asset(visite, 'imageFile') }}"
+                                 class="card-img-top" style="width:100%;height:auto;">
+                        {% endif %}
+                    </div>
+                    <div class="col">
+                        <p>{{ visite.datecreationstring }}</p>
+                        <h5><a href="{{ path('voyages.showone', {id:visite.id}) }}">{{ visite.ville }}</a></h5>
+                        <p>{{ visite.pays }}</p>
+                        {% if visite.note>=10 %}
+                            <p class="text-success mb-0">{{ visite.note }}/20</p>
+                        {% else %}
+                            <p class="text-danger mb-0">{{ visite.note }}/20</p>
+                        {% endif %}
+                        <p class="mb-2">t° entre {{ visite.tempmin }}° et {{ visite.tempmax }}°</p>
+                        <p>
+                            <strong>Environnements :</strong><br>
+                            {% for environnement in visite.environnements %}
+                                {{ environnement.nom }}
+                            {% endfor %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
